@@ -1,0 +1,652 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="Hospital2009ConnectionString2">
+      <rd:DataSourceID>39a6b774-49f7-4924-b251-39a33bed5d90</rd:DataSourceID>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=COMET3;AttachDbFilename=D:\jkj\work\Hospital2009\data\Hospital2009.mdf;Integrated Security=True</ConnectString>
+      </ConnectionProperties>
+    </DataSource>
+    <DataSource Name="Hospital2009ConnectionString1">
+      <rd:DataSourceID>98691226-82f9-4c97-8f82-21db211c9ef3</rd:DataSourceID>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=kapil;database=Hospital2009;Integrated Security=True;Connection Timeout=180</ConnectString>
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>8.5in</InteractiveHeight>
+  <rd:DrawGrid>true</rd:DrawGrid>
+  <InteractiveWidth>5.75in</InteractiveWidth>
+  <rd:SnapToGrid>false</rd:SnapToGrid>
+  <RightMargin>1in</RightMargin>
+  <LeftMargin>1in</LeftMargin>
+  <PageHeader>
+    <PrintOnFirstPage>true</PrintOnFirstPage>
+    <ReportItems>
+      <Textbox Name="textbox9">
+        <Top>0.0922in</Top>
+        <Width>3.625in</Width>
+        <Style>
+          <FontSize>14pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.21473in</Left>
+        <Height>0.375in</Height>
+        <Value>Manavadariya Surgical Hospaital</Value>
+      </Textbox>
+      <Textbox Name="textbox3">
+        <rd:DefaultName>textbox3</rd:DefaultName>
+        <Top>0.49133in</Top>
+        <Width>3.625in</Width>
+        <Style>
+          <FontSize>14pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Left>0.2203in</Left>
+        <Height>0.375in</Height>
+        <Value>Reciept</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>0.89604in</Height>
+    <PrintOnLastPage>true</PrintOnLastPage>
+  </PageHeader>
+  <BottomMargin>0.5in</BottomMargin>
+  <rd:ReportID>edb41d64-a5a8-4490-9509-568da999cd6d</rd:ReportID>
+  <PageWidth>5.75in</PageWidth>
+  <DataSets>
+    <DataSet Name="hospitalDb_PatientsAll">
+      <Fields>
+        <Field Name="reciptNo">
+          <DataField>reciptNo</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="patientName">
+          <DataField>patientName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="feesCharged">
+          <DataField>feesCharged</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="serviceDate">
+          <DataField>serviceDate</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="isApproved">
+          <DataField>isApproved</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="remarks">
+          <DataField>remarks</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="serviceTypeId">
+          <DataField>serviceTypeId</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="serviceDesc">
+          <DataField>serviceDesc</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="isIndoor">
+          <DataField>isIndoor</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="financialYear">
+          <DataField>financialYear</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="VisitType">
+          <DataField>VisitType</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="admitDate">
+          <DataField>admitDate</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>Hospital2009ConnectionString1</DataSourceName>
+        <CommandText>SELECT reciptNo, patientName, feesCharged, serviceDate, isApproved, remarks, serviceTypeId, serviceDesc, isIndoor, financialYear, VisitType, admitDate FROM dbo.PatientsAll</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:DataSetName>hospitalDb</rd:DataSetName>
+        <rd:TableName>PatientsAll</rd:TableName>
+        <rd:TableAdapterName>PatientsAllTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <Code> Dim mode As Boolean = False
+    Dim sp_case As Boolean = False
+
+    Public Overloads Function get_Currency(ByVal amount As Double) As String
+        Try
+            Dim b_dec As String = Nothing
+            'Dim a_dec As String = Nothing
+            Dim towords As String = Nothing
+            amount = Math.Round(amount, 2)
+            Dim tmp() As String = amount.ToString.Split(".")
+            Dim ans As Int32 = 1
+            Dim cnt As Int32
+
+
+            cnt = CInt(tmp(0))
+            b_dec = CStr(cnt)
+
+            Dim place As Int32 = 0
+            Dim next_digit As Int32 = -1
+
+            For cnt = 0 To b_dec.Length - 1
+
+                If b_dec.Length - 1 &gt;= cnt Then
+
+                    If b_dec.Length - cnt = 2 Then
+                        next_digit = is_next_dight(b_dec.Substring(cnt, 1), CInt(b_dec.Substring(cnt + 1, 1)))
+
+                    ElseIf b_dec.Length - cnt = 3 Then
+
+                        'next_digit = is_next_dight(b_dec.Substring(cnt, 1), CInt(b_dec.Substring(cnt + 1, 1)))
+                        next_digit = -1
+
+                    ElseIf b_dec.Length - cnt = 5 Then
+                        next_digit = is_next_dight(b_dec.Substring(cnt, 1), CInt(b_dec.Substring(cnt + 1, 1)))
+
+                        If next_digit &lt;&gt; -1 Then place = place + 1
+
+                        Dim temp As Int32 = CInt(b_dec.Substring(cnt + 1, 1))
+                        If temp &lt;&gt; 0 Then
+                            'place = place + 1
+                            'cnt = cnt + 1
+                        Else
+                            sp_case = True
+                        End If
+
+
+                    ElseIf b_dec.Length - cnt = 7 Then
+                        next_digit = is_next_dight(b_dec.Substring(cnt, 1), CInt(b_dec.Substring(cnt + 1, 1)))
+
+                        If next_digit &lt;&gt; -1 Then place = place + 1
+
+                        Dim temp As Int32 = CInt(b_dec.Substring(cnt + 1, 1))
+                        If temp &lt;&gt; 0 Then
+                            'place = place + 1
+                            'cnt = cnt + 1
+                        Else
+                            sp_case = True
+                        End If
+
+
+                    ElseIf b_dec.Length - cnt = 9 Then
+                        next_digit = is_next_dight(b_dec.Substring(cnt, 1), CInt(b_dec.Substring(cnt + 1, 1)))
+                        If next_digit = -1 Then
+                            'place = place + 1
+                            'cnt = cnt + 1
+                        Else
+                            'next_digit = -1
+                            place = place + 1
+                            sp_case = True
+                        End If
+
+
+                        Dim temp As Int32 = CInt(b_dec.Substring(cnt + 1, 1))
+                        If temp &lt;&gt; 0 Then
+                            'place = place + 1
+                            'cnt = cnt + 1
+                        Else
+                            sp_case = True
+                        End If
+                    Else
+                        next_digit = -1
+
+                    End If
+
+                    If next_digit = -1 Then
+                        towords = towords &amp; get_currency_string(CInt(b_dec.Substring(cnt, 1)), b_dec.Length - place)
+
+                        If sp_case = True Then sp_case = False
+
+                    Else
+
+                        towords = towords &amp; get_currency_string(next_digit, b_dec.Length - place)
+                        cnt = cnt + 1
+
+                    End If
+                End If
+
+                place = place + 1
+                next_digit = -1
+            Next
+
+            towords = towords &amp; " rupees only "
+            
+            Return towords.ToString
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    Private Function is_next_dight(ByVal digit As Int32, ByVal next_digit As Int32) As Int32
+        Try
+            Dim value As Int16
+
+            If digit = 1 Then
+                Select Case next_digit
+                    Case 0
+                        value = 10
+                    Case 1
+                        value = 11
+                    Case 2
+                        value = 12
+                    Case 3
+                        value = 13
+                    Case 4
+                        value = 14
+                    Case 5
+                        value = 15
+                    Case 6
+                        value = 16
+                    Case 7
+                        value = 17
+                    Case 8
+                        value = 18
+                    Case 9
+                        value = 19
+                    Case Else
+                        value = -1
+                End Select
+            Else
+                value = -1
+
+            End If
+            Return value
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+
+    Private Overloads Function get_currency_string(ByVal digit As Int32, ByVal place As Int32) As String
+
+        Dim str As String = Nothing
+        Dim ext As String = Nothing
+
+        Select Case place
+
+            Case 9
+                If digit &lt;&gt; 0 And sp_case = True Then ext = " crore "
+            Case 8
+                If digit &lt;&gt; 0 Then ext = " crore "
+            Case 7
+                If digit &lt;&gt; 0 And sp_case = True Then
+                    ext = " lakhs  "
+                ElseIf digit = 0 And sp_case = False Then
+                    ext = " lakhs  "
+                End If
+
+            Case 6
+                If digit &lt;&gt; 0 Then ext = " lakhs "
+            Case 5
+                If digit &lt;&gt; 0 And sp_case = True Then ext = " Thousands "
+            Case 4
+                If digit &lt;&gt; 0 Then ext = " thousand " Else ext = " thousand "
+            Case 3
+                If digit &lt;&gt; 0 Then ext = " hundred "
+
+        End Select
+
+
+        Select Case digit
+
+            Case 0
+                If mode = False Then
+                    str = Nothing
+                Else
+                    If mode = True And place &lt;&gt; 1 Then str = " zero "
+                End If
+            Case 1
+
+                str = " one "
+
+
+            Case 2
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " twenty "
+                Else
+                    str = " two "
+                End If
+            Case 3
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " thirty "
+                Else
+                    str = " three "
+                End If
+            Case 4
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " forty "
+                Else
+                    str = " four "
+                End If
+            Case 5
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " fifty "
+                Else
+                    str = " five "
+                End If
+            Case 6
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " sixty "
+                Else
+                    str = " six "
+                End If
+            Case 7
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " seventy "
+                Else
+                    str = " seven "
+                End If
+            Case 8
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " eighty "
+                Else
+                    str = " eight "
+                End If
+            Case 9
+                If place = 2 Or place = 5 Or place = 7 Or place = 9 Then
+                    str = " ninety "
+                Else
+                    str = " nine "
+                End If
+            Case 10
+                If place = 2 Then
+                    str = " ten "
+                Else
+                    str = " ten "
+                End If
+
+            Case 11
+                str = " eleven "
+
+            Case 12
+                str = " twelve "
+
+            Case 13
+                str = " thirteen "
+
+            Case 14
+                str = " fourteen "
+
+            Case 15
+                str = " fifteen "
+
+            Case 16
+                str = " sixteen "
+
+            Case 17
+                str = " seventeen "
+
+            Case 18
+                str = " eighteen "
+
+            Case 19
+                str = " nineteen "
+
+        End Select
+        If str IsNot Nothing Then
+            Return str &amp; ext
+        Else
+            Return ""
+        End If
+
+    End Function</Code>
+  <Width>4.11386in</Width>
+  <Body>
+    <ReportItems>
+      <List Name="list1">
+        <Left>0.25in</Left>
+        <DataSetName>hospitalDb_PatientsAll</DataSetName>
+        <ReportItems>
+          <Textbox Name="textbox6">
+            <rd:DefaultName>textbox6</rd:DefaultName>
+            <Top>0.49505in</Top>
+            <Width>1in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>12</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.55446in</Left>
+            <Height>0.25in</Height>
+            <Value>= "/" + Fields!reciptNo.Value.ToString()</Value>
+          </Textbox>
+          <Textbox Name="VisitType">
+            <rd:DefaultName>VisitType</rd:DefaultName>
+            <Top>0.5in</Top>
+            <Width>0.3849in</Width>
+            <Style>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>11</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.125in</Left>
+            <Height>0.25in</Height>
+            <Value>=Fields!VisitType.Value.ToString()</Value>
+          </Textbox>
+          <Textbox Name="remarks">
+            <rd:DefaultName>remarks</rd:DefaultName>
+            <Top>1.625in</Top>
+            <Width>3.375in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>10</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.125in</Left>
+            <Height>0.25in</Height>
+            <Value>=iif ( Fields!VisitType.Value = "i",Fields!remarks.Value,iif(Fields!serviceTypeId.Value = 6,"Follow Up", "Consulting Charge"))</Value>
+          </Textbox>
+          <Textbox Name="textbox10">
+            <Top>1.125in</Top>
+            <Width>3.375in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>9</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.125in</Left>
+            <Height>0.25in</Height>
+            <Value>= "from " + Fields!patientName.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox7">
+            <rd:DefaultName>textbox7</rd:DefaultName>
+            <Top>1.375in</Top>
+            <Width>1.375in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>8</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.125in</Left>
+            <Height>0.25in</Height>
+            <Value>being the charge for</Value>
+          </Textbox>
+          <Textbox Name="textbox4">
+            <rd:DefaultName>textbox4</rd:DefaultName>
+            <Top>0.875in</Top>
+            <Width>3.375in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>7</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.125in</Left>
+            <Height>0.25in</Height>
+            <Value>= "Received with thanks sum of Rs. " + Fields!feesCharged.Value.ToString()</Value>
+          </Textbox>
+          <Textbox Name="serviceDate">
+            <rd:DefaultName>serviceDate</rd:DefaultName>
+            <Top>0.125in</Top>
+            <Width>1.375in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <Format>dd-MMM-yyyy</Format>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>6</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.125in</Left>
+            <Height>0.25in</Height>
+            <Value>=Fields!serviceDate.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox2">
+            <rd:DefaultName>textbox2</rd:DefaultName>
+            <Top>0.125in</Top>
+            <Width>0.875in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>5</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.125in</Left>
+            <Height>0.25in</Height>
+            <Value>Date:</Value>
+          </Textbox>
+          <Textbox Name="textbox1">
+            <rd:DefaultName>textbox1</rd:DefaultName>
+            <Top>0.5in</Top>
+            <Width>0.875in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>4</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.125in</Left>
+            <Height>0.25in</Height>
+            <Value>Reciept No:</Value>
+          </Textbox>
+          <Line Name="line2">
+            <Top>1.9505in</Top>
+            <Width>3.375in</Width>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+            </Style>
+            <ZIndex>3</ZIndex>
+            <Left>0.11139in</Left>
+            <Height>0in</Height>
+          </Line>
+          <Textbox Name="textbox5">
+            <rd:DefaultName>textbox5</rd:DefaultName>
+            <Top>2.0099in</Top>
+            <Width>2.40223in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <TextAlign>Right</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.13366in</Left>
+            <Height>0.25in</Height>
+            <Value>="Total : " + Fields!feesCharged.Value.ToString()</Value>
+          </Textbox>
+          <Line Name="line1">
+            <Top>2.31931in</Top>
+            <Width>3.375in</Width>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Left>0.12129in</Left>
+            <Height>0in</Height>
+          </Line>
+          <Textbox Name="textbox8">
+            <rd:DefaultName>textbox8</rd:DefaultName>
+            <Top>2.3651in</Top>
+            <Width>1.57303in</Width>
+            <Style>
+              <FontSize>9pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>1.94306in</Left>
+            <Height>0.25in</Height>
+            <Value>Dr. C. V. Manavadariya</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>0.05074in</Top>
+        <Width>3.73391in</Width>
+        <Height>2.6349in</Height>
+      </List>
+    </ReportItems>
+    <Height>2.81436in</Height>
+  </Body>
+  <Language>en-US</Language>
+  <TopMargin>1in</TopMargin>
+  <PageHeight>8.5in</PageHeight>
+</Report>

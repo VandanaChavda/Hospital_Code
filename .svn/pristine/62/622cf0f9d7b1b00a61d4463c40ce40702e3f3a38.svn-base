@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <configSections>
+    </configSections>
+    <connectionStrings>
+        <!--<add name="Hospital2009.Properties.Settings.Hospital2009ConnectionString"
+            connectionString="Data Source=MOON,49712;database=Hospital2013;uid=hospital;pwd=hospital13;Connection Timeout=180"
+            providerName="System.Data.SqlClient" />-->
+      <add name="Hospital2009.Properties.Settings.Hospital2009ConnectionString"
+            connectionString="Data Source=SUN2B\SQLEXPRESS;database=Hospital2013;uid=sa;pwd=newage123$;Connection Timeout=180"
+            providerName="System.Data.SqlClient" />
+    </connectionStrings>
+  <appSettings>
+    <add key="password" value="5252"/>
+    <add key="followUpFees" value="200"/>
+    <add key="consultationFees" value="400"/>
+  </appSettings>
+</configuration>

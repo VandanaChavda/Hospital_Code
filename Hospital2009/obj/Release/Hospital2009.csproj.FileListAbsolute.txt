@@ -1,0 +1,7 @@
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\Hospital2009.csproj.AssemblyReference.cache
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\resources_luna.baml
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\Window1.baml
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\resources_luna.g.cs
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\Window1.g.cs
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\App.g.cs
+D:\New folder\Hospital2013V2_27032017\Hospital2009\obj\Release\Hospital2009_MarkupCompile.cache

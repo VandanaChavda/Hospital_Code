@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="Hospital09">
+  <DataContextMoniker Name="/Hospital09DataContext" />
+  <nestedChildShapes>
+    <classShape Id="b9d3db6c-66bc-4635-9f77-450424b3e26a" absoluteBounds="4.375, 2.375, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/Hospital09DataContext/Service" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6abd336e-a822-4f7d-9e41-805f43ef77a8" absoluteBounds="4.39, 2.835, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c90ea10a-28bb-4af1-891e-5a656e9db1b3" absoluteBounds="1.875, 2, 2, 3.5016097005208326">
+      <DataClassMoniker Name="/Hospital09DataContext/Patient" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8cd651fe-a0c0-41fa-83cb-201671cab869" absoluteBounds="1.8900000000000001, 2.46, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.375 : 3.16429768880208); (3.875 : 3.16429768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/Hospital09DataContext/Service/Service_Patient" />
+      <nodes>
+        <classShapeMoniker Id="b9d3db6c-66bc-4635-9f77-450424b3e26a" />
+        <classShapeMoniker Id="c90ea10a-28bb-4af1-891e-5a656e9db1b3" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

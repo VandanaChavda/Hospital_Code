@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="hospitalDb" targetNamespace="http://tempuri.org/hospitalDb.xsd" xmlns:mstns="http://tempuri.org/hospitalDb.xsd" xmlns="http://tempuri.org/hospitalDb.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="2" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="Hospital2009ConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="Hospital2009ConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.Hospital2009.Properties.Settings.GlobalReference.Default.Hospital2009ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="PatientsAllTableAdapter" GeneratorDataComponentClassName="PatientsAllTableAdapter" Name="PatientsAll" UserDataComponentName="PatientsAllTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="Hospital2009ConnectionString (Settings)" DbObjectName="dbo.PatientsAll" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT reciptNo, patientName, feesCharged, serviceDate, isApproved, remarks, serviceTypeId, serviceDesc, isIndoor, financialYear, VisitType, admitDate FROM dbo.PatientsAll</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="reciptNo" DataSetColumn="reciptNo" />
+              <Mapping SourceColumn="patientName" DataSetColumn="patientName" />
+              <Mapping SourceColumn="feesCharged" DataSetColumn="feesCharged" />
+              <Mapping SourceColumn="serviceDate" DataSetColumn="serviceDate" />
+              <Mapping SourceColumn="isApproved" DataSetColumn="isApproved" />
+              <Mapping SourceColumn="remarks" DataSetColumn="remarks" />
+              <Mapping SourceColumn="serviceTypeId" DataSetColumn="serviceTypeId" />
+              <Mapping SourceColumn="serviceDesc" DataSetColumn="serviceDesc" />
+              <Mapping SourceColumn="isIndoor" DataSetColumn="isIndoor" />
+              <Mapping SourceColumn="financialYear" DataSetColumn="financialYear" />
+              <Mapping SourceColumn="VisitType" DataSetColumn="VisitType" />
+              <Mapping SourceColumn="admitDate" DataSetColumn="admitDate" />
+              <Mapping SourceColumn="address" DataSetColumn="address" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="hospitalDb" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="hospitalDb" msprop:Generator_UserDSName="hospitalDb">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PatientsAll" msprop:Generator_TableClassName="PatientsAllDataTable" msprop:Generator_RowEvArgName="PatientsAllRowChangeEvent" msprop:Generator_TableVarName="tablePatientsAll" msprop:Generator_TablePropName="PatientsAll" msprop:Generator_RowDeletingName="PatientsAllRowDeleting" msprop:Generator_RowChangingName="PatientsAllRowChanging" msprop:Generator_RowEvHandlerName="PatientsAllRowChangeEventHandler" msprop:Generator_RowDeletedName="PatientsAllRowDeleted" msprop:Generator_RowChangedName="PatientsAllRowChanged" msprop:Generator_UserTableName="PatientsAll" msprop:Generator_RowClassName="PatientsAllRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="reciptNo" msprop:Generator_ColumnVarNameInTable="columnreciptNo" msprop:Generator_ColumnPropNameInRow="reciptNo" msprop:Generator_ColumnPropNameInTable="reciptNoColumn" msprop:Generator_UserColumnName="reciptNo" type="xs:int" />
+              <xs:element name="patientName" msprop:Generator_ColumnVarNameInTable="columnpatientName" msprop:Generator_ColumnPropNameInRow="patientName" msprop:Generator_ColumnPropNameInTable="patientNameColumn" msprop:Generator_UserColumnName="patientName">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="feesCharged" msprop:Generator_ColumnVarNameInTable="columnfeesCharged" msprop:Generator_ColumnPropNameInRow="feesCharged" msprop:Generator_ColumnPropNameInTable="feesChargedColumn" msprop:Generator_UserColumnName="feesCharged" type="xs:int" />
+              <xs:element name="serviceDate" msprop:Generator_ColumnVarNameInTable="columnserviceDate" msprop:Generator_ColumnPropNameInRow="serviceDate" msprop:Generator_ColumnPropNameInTable="serviceDateColumn" msprop:Generator_UserColumnName="serviceDate" type="xs:dateTime" />
+              <xs:element name="isApproved" msprop:Generator_ColumnVarNameInTable="columnisApproved" msprop:Generator_ColumnPropNameInRow="isApproved" msprop:Generator_ColumnPropNameInTable="isApprovedColumn" msprop:Generator_UserColumnName="isApproved" type="xs:boolean" />
+              <xs:element name="remarks" msprop:Generator_ColumnVarNameInTable="columnremarks" msprop:Generator_ColumnPropNameInRow="remarks" msprop:Generator_ColumnPropNameInTable="remarksColumn" msprop:Generator_UserColumnName="remarks" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="serviceTypeId" msprop:Generator_ColumnVarNameInTable="columnserviceTypeId" msprop:Generator_ColumnPropNameInRow="serviceTypeId" msprop:Generator_ColumnPropNameInTable="serviceTypeIdColumn" msprop:Generator_UserColumnName="serviceTypeId" type="xs:int" />
+              <xs:element name="serviceDesc" msprop:Generator_ColumnVarNameInTable="columnserviceDesc" msprop:Generator_ColumnPropNameInRow="serviceDesc" msprop:Generator_ColumnPropNameInTable="serviceDescColumn" msprop:Generator_UserColumnName="serviceDesc" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="isIndoor" msprop:Generator_ColumnVarNameInTable="columnisIndoor" msprop:Generator_ColumnPropNameInRow="isIndoor" msprop:Generator_ColumnPropNameInTable="isIndoorColumn" msprop:Generator_UserColumnName="isIndoor" type="xs:boolean" />
+              <xs:element name="financialYear" msprop:Generator_ColumnVarNameInTable="columnfinancialYear" msprop:Generator_ColumnPropNameInRow="financialYear" msprop:Generator_ColumnPropNameInTable="financialYearColumn" msprop:Generator_UserColumnName="financialYear" type="xs:int" />
+              <xs:element name="VisitType" msprop:Generator_ColumnVarNameInTable="columnVisitType" msprop:Generator_ColumnPropNameInRow="VisitType" msprop:Generator_ColumnPropNameInTable="VisitTypeColumn" msprop:Generator_UserColumnName="VisitType">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="admitDate" msprop:Generator_ColumnVarNameInTable="columnadmitDate" msprop:Generator_ColumnPropNameInRow="admitDate" msprop:Generator_ColumnPropNameInTable="admitDateColumn" msprop:Generator_UserColumnName="admitDate" type="xs:dateTime" />
+              <xs:element name="address" msprop:Generator_ColumnVarNameInTable="columnaddress" msprop:Generator_ColumnPropNameInRow="address" msprop:Generator_ColumnPropNameInTable="addressColumn" msprop:Generator_UserColumnName="address" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:PatientsAll" />
+      <xs:field xpath="mstns:reciptNo" />
+      <xs:field xpath="mstns:serviceTypeId" />
+      <xs:field xpath="mstns:financialYear" />
+      <xs:field xpath="mstns:VisitType" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
